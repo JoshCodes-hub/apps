@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Auto-Install App</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My App">
+    
+    <!-- App Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM2MzY2RjEiLz4KPHA+PHRleHQgeD0iOTYiIHk9IjEwNiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iMC4zZW0iPvCfmoA8L3RleHQ+PC9wPgo8L3N2Zz4K">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM2MzY2RjEiLz4KPHA+PHRleHQgeD0iOTYiIHk9IjEwNiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iMC4zZW0iPvCfmoA8L3RleHQ+PC9wPgo8L3N2Zz4K">
+    
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk15IEF1dG8tSW5zdGFsbCBBcHAiLAogICJzaG9ydF9uYW1lIjogIk15QXBwIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiM2MzY2ZjEiLAogICJ0aGVtZV9jb2xvciI6ICIjNjM2NmYxIiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUIzYVdSMGFEMGlNVGt5SWlCb1pXbG5hSFE5SWpFNU1pSWlJSFpwWlhkQ2IzZzlJakFnTUNBeE9USWdNVGt5SWlCbWFXeHNQU0p1YjI1bElpQjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTVwY21jdk1qQXdNQzl6ZG1jaVBncHljbVZqZENCM2FXUjBhRDBpTVRreUlpQm9aV2xuYUhROUlqRTVNaUlpSUhKNFBTSXlOQ0lpSUdacGJHdzlJaU0yTXpZMlJqRWlMejRLSUhBK1BIUmxlSFFnZUQwaU9UWWlJSGs5SWpFd05pSWlJR1p2Ym5RdFptRnRhV3g1UFNKellXNXpMWE5sY21sbUlpQm1iMjUwTFhOcGVtVTlJalk0SWlCbWFXeHNQU0ozYUdsMFpTSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0lpSUdSNVBTSXdMak5sYlNJK1BHeHZjRzluUUJQRG4yMEVTRVJ5SkhWbFZGQmlabVV6VG10VklFMHhRMVFpUGp3dmRHVjRkRDQ4TDNBK0Nqd3ZjM1puUGc9PSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsCiAgICAgICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlpQm1hV3hzUFNKdWIyNWxJaUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lQZ3B5WldOMElIZHBaSFJvUFNJMU1USWlJR2hsYVdkb2REMGlOVEV5SWlCeWVEMGlOalFpSUdacGJHeDBQU0lqTmpNMk5tWXhJaTgrQ25BK1BIUmxlSFFnZUQwaU1qVTJJaUI1UFNJek1EQWlJR1p2Ym5RdFptRnRhV3g1UFNKellXNXpMWE5sY21sbUlpQm1iMjUwTFhOcGVtVTlJakV5T0NJaUlHWnBiR3c5SW5kb2FYUmxJaUIwWlhoMExXRnVZMmh2Y2owaWJXbGtaR3hsSWlCa2VUMGlNQzR6WlcwaVBqNzBuem9BUEM5MFpYaDBQano4TDNBK0NqOHpkbWMrIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwKICAgICAgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIgogICAgfQogIF0KfQ==">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Auto-Install Banner - Shows immediately */
+        .install-prompt {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.5s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .install-prompt.show {
+            transform: translateY(0);
+        }
+
+        .install-prompt h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .install-prompt p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .install-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .install-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            backdrop-filter: blur(10px);
+        }
+
+        .install-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+
+        .install-btn.primary {
+            background: rgba(255,255,255,0.9);
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .install-btn.primary:hover {
+            background: white;
+        }
+
+        /* Main App Content */
+        .app-container {
+            padding-top: 0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            padding: 2rem 1rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-top: 0;
+        }
+
+        .app-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 25px rgba(99,102,241,0.4);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        .main-content {
+            padding: 2rem 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .status-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            margin-right: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        .action-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        .action-section h2 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99,102,241,0.4);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .install-prompt {
+                padding: 0.8rem;
+            }
+            
+            .install-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .install-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 1rem 0.5rem;
+            }
+        }
+
+        /* Installed state */
+        .installed-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Auto-Install Prompt -->
+    <div class="install-prompt" id="installPrompt">
+        <button class="close-btn" onclick="closeInstallPrompt()">×</button>
+        <h3>📱 Install This App</h3>
+        <p>Get the full app experience! Install now and it will appear in your app menu.</p>
+        <div class="install-buttons">
+            <button class="install-btn primary" onclick="installApp()">
+                ⬇️ Install App
+            </button>
+            <button class="install-btn" onclick="showInstructions()">
+                📋 Manual Install
+            </button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div class="header">
+            <div class="app-logo">🚀</div>
+            <h1>My Auto-Install App</h1>
+            <p>Installs automatically on any device!</p>
+            <div class="installed-badge" id="installedBadge" style="display: none;">
+                ✅ App Successfully Installed
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="status-card">
+                <div class="status-indicator"></div>
+                <strong>Ready to Install</strong>
+                <p>This app will automatically appear in your phone's app menu once installed!</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showFeature('auto')">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Auto-Install</h3>
+                    <p>Appears in app menu automatically</p>
+                </div>
+                
+                <div class="feature-card" onclick="showFeature('offline')">
+                    <span class="feature-icon">📱</span>
+                    <h3>Works Offline</h3>
+                    <p>No internet needed after install</p>
+                </div>
+                
+                <div class="feature-card" onclick="showFeature('native')">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Native Feel</h3>
+                    <p>Looks like a real app</p>
+                </div>
+                
+                <div class="feature-card" onclick="showFeature('update')">
+                    <span class="feature-icon">🔄</span>
+                    <h3>Auto-Updates</h3>
+                    <p>Always latest version</p>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <h2>🎉 App Features</h2>
+                <p>Try these demo features to see how your app works!</p>
+                
+                <button class="btn" onclick="showDemo()">
+                    🎮 Try Demo Features
+                </button>
+                
+                <button class="btn" onclick="testInstallation()">
+                    🔍 Test Installation Status
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PWA Installation Logic
+        let deferredPrompt = null;
+        let isInstalled = false;
+
+        // Check if already installed
+        window.addEventListener('load', () => {
+            // Show install prompt immediately
+            setTimeout(() => {
+                showInstallPrompt();
+            }, 2000);
+
+            // Check if running as installed app
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                isInstalled = true;
+                document.getElementById('installedBadge').style.display = 'inline-block';
+                document.getElementById('installPrompt').style.display = 'none';
+            }
+        });
+
+        // Capture install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallPrompt();
+        });
+
+        // Show install prompt
+        function showInstallPrompt() {
+            if (!isInstalled) {
+                document.getElementById('installPrompt').classList.add('show');
+            }
+        }
+
+        // Install app function
+        async function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const result = await deferredPrompt.userChoice;
+                
+                if (result.outcome === 'accepted') {
+                    console.log('App installed successfully!');
+                    isInstalled = true;
+                    closeInstallPrompt();
+                    showSuccessMessage();
+                }
+                deferredPrompt = null;
+            } else {
+                showInstructions();
+            }
+        }
+
+        // Show manual install instructions
+        function showInstructions() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isAndroid = /Android/.test(navigator.userAgent);
+            
+            let instructions = '';
+            
+            if (isIOS) {
+                instructions = `📱 iPhone/iPad Installation:\n\n1. Tap the Share button (⬆️)\n2. Scroll down and tap "Add to Home Screen"\n3. Tap "Add" in the top right\n4. The app will appear on your home screen!`;
+            } else if (isAndroid) {
+                instructions = `📱 Android Installation:\n\n1. Tap the menu button (⋮) in your browser\n2. Tap "Add to Home screen" or "Install app"\n3. Tap "Add" or "Install"\n4. The app will appear in your app drawer!`;
+            } else {
+                instructions = `💻 Desktop Installation:\n\n1. Look for the install icon in your address bar\n2. Click it and select "Install"\n3. Or go to browser menu > Install app\n4. The app will appear in your applications!`;
+            }
+            
+            alert(instructions);
+        }
+
+        // Close install prompt
+        function closeInstallPrompt() {
+            document.getElementById('installPrompt').classList.remove('show');
+        }
+
+        // Show success message
+        function showSuccessMessage() {
+            alert('🎉 Success! Your app has been installed and will appear in your app menu. Look for the rocket icon 🚀');
+        }
+
+        // Feature demonstrations
+        function showFeature(feature) {
+            const messages = {
+                auto: '⚡ This app automatically prompts users to install it and appears in their app menu just like apps from app stores!',
+                offline: '📱 Once installed, this app works completely offline. No internet connection needed!',
+                native: '🎯 When installed, this app looks and feels exactly like a native app. No browser bars!',
+                update: '🔄 Your app automatically updates when you publish new versions. Users always get the latest!'
+            };
+            
+            alert(messages[feature]);
+        }
+
+        // Demo features
+        function showDemo() {
+            const demos = [
+                '🧮 Calculator',
+                '📝 Note Taker', 
+                '⏰ Timer',
+                '🎲 Random Generator',
+                '📊 Counter App',
+                '🎨 Color Picker',
+                '📱 QR Code Generator'
+            ];
+            
+            const randomDemo = demos[Math.floor(Math.random() * demos.length)];
+            alert(`🎮 Demo Feature: ${randomDemo}\n\nThis would be a working ${randomDemo.split(' ')[1]} in your actual app! You can build any feature you want.`);
+        }
+
+        // Test installation status
+        function testInstallation() {
+            if (isInstalled || window.matchMedia('(display-mode: standalone)').matches) {
+                alert('✅ SUCCESS! Your app is installed and running as a standalone app!\n\n🚀 It should appear in your phone\'s app menu with the rocket icon.');
+            } else if (deferredPrompt) {
+                alert('📱 Ready to install! Tap the "Install App" button above to add it to your app menu.');
+            } else {
+                alert('ℹ️ Installation Status:\n\n• App is loaded and ready\n• Use browser menu to install manually\n• Or wait for the automatic install prompt');
+            }
+        }
+
+        // Service Worker for offline functionality and auto-updates
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', async () => {
+                try {
+                    const swContent = `
+                        const CACHE_NAME = 'auto-install-app-v1';
+                        const urlsToCache = [
+                            '/',
+                            '/index.html'
+                        ];
+
+                        // Install event - cache resources
+                        self.addEventListener('install', (event) => {
+                            event.waitUntil(
+                                caches.open(CACHE_NAME)
+                                    .then((cache) => {
+                                        return cache.addAll(urlsToCache);
+                                    })
+                            );
+                            self.skipWaiting();
+                        });
+
+                        // Activate event - clean old caches
+                        self.addEventListener('activate', (event) => {
+                            event.waitUntil(
+                                caches.keys().then((cacheNames) => {
+                                    return Promise.all(
+                                        cacheNames.map((cacheName) => {
+                                            if (cacheName !== CACHE_NAME) {
+                                                return caches.delete(cacheName);
+                                            }
+                                        })
+                                    );
+                                })
+                            );
+                            self.clients.claim();
+                        });
+
+                        // Fetch event - serve from cache, fallback to network
+                        self.addEventListener('fetch', (event) => {
+                            event.respondWith(
+                                caches.match(event.request)
+                                    .then((response) => {
+                                        // Return cached version or fetch from network
+                                        return response || fetch(event.request);
+                                    })
+                                    .catch(() => {
+                                        // Fallback for offline
+                                        return caches.match('/');
+                                    })
+                            );
+                        });
+                    `;
+                    
+                    const blob = new Blob([swContent], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(blob);
+                    
+                    const registration = await navigator.serviceWorker.register(swUrl);
+                    console.log('Service Worker registered successfully:', registration);
+                } catch (error) {
+                    console.log('Service Worker registration failed:', error);
+                }
+            });
+        }
+
+        // Add smooth animations on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.feature-card, .status-card, .action-section');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
+    </script>
+</body>
+</html>
